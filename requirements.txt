@@ -1,0 +1,9 @@
+# Python 3.11+ (tested on 3.14 with the versions noted).
+# NOTE: use opencv-contrib-python, never opencv-python: mediapipe already
+# depends on the contrib build and the two packages clash over the cv2 module.
+opencv-contrib-python>=4.8   # tested 5.1
+mediapipe>=0.10.14        # tested 1.4.0 (Tasks HandLandmarker API)
+numpy>=1.26               # tested 2.5
+pygame-ce>=2.4            # tested 2.5.8 (drop-in, maintained fork of pygame)
+pillow>=10.0              # tested 13.0
+pytest>=8.0               # tests only

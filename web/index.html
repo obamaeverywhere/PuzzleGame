@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gesture Puzzle</title>
+<meta name="description" content="Take a selfie with an open palm, then solve it as a puzzle by pinching tiles in mid-air. Hand tracking runs entirely in your browser.">
+<meta property="og:title" content="Gesture Puzzle">
+<meta property="og:description" content="Your hands. Your photo. Your puzzle. A webcam puzzle game you play with pinch gestures.">
+<meta name="theme-color" content="#080a18">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" width="1280" height="800" aria-label="Gesture Puzzle game"></canvas>
+
+<div id="intro" role="dialog" aria-labelledby="intro-title">
+  <div class="card">
+    <h1 id="intro-title">Gesture Puzzle</h1>
+    <p class="tag">Your hands. Your photo. Your puzzle.</p>
+    <ol>
+      <li>Hold up an <b>open palm</b> to take a selfie.</li>
+      <li>It becomes a shuffled puzzle.</li>
+      <li><b>Pinch</b> tiles with your thumb and index finger to move them.</li>
+    </ol>
+    <button id="play-camera" class="primary">Play with camera</button>
+    <button id="play-mouse">Play with mouse or touch</button>
+    <p class="privacy">Hand tracking runs on your device. Your camera feed and photos never leave this browser.</p>
+    <p id="intro-status" aria-live="polite"></p>
+  </div>
+</div>
+
+<noscript><p class="nojs">Gesture Puzzle needs JavaScript.</p></noscript>
+
+<script type="module">
+  import { boot } from './js/game.js';
+  const intro = document.getElementById('intro');
+  const status = document.getElementById('intro-status');
+  let app;
+  try {
+    app = boot(document.getElementById('game'));
+  } catch (e) {
+    status.textContent = 'Sorry, this browser could not start the game: ' + e.message;
+    throw e;
+  }
+  const start = (camera) => {
+    app.sound.unlock();
+    if (camera) app.enableCamera();
+    app.screen.enter?.();          // rebuild menu buttons for the camera state
+    intro.hidden = true;
+  };
+  document.getElementById('play-camera').addEventListener('click', () => start(true));
+  document.getElementById('play-mouse').addEventListener('click', () => start(false));
+  if (!window.isSecureContext) {
+    status.textContent = 'Camera access needs HTTPS (or localhost). Mouse play still works.';
+  }
+</script>
+</body>
+</html>
