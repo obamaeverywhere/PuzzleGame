@@ -102,7 +102,7 @@ It must be served over **HTTPS**, or browsers won't allow the camera.
 ### Web tests
 
 ```bash
-node --test web/tests        # puzzle, pinch, gestures, mapping, hand input (Node 18+)
+node --test web/tests/logic.test.mjs   # puzzle, pinch, gestures, mapping, hand input (Node 18+)
 ```
 
 Before publishing, the web version was also tested in headless Chromium.

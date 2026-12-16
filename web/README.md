@@ -6,7 +6,7 @@ MediaPipe's WebAssembly build.
 
 Run it locally with `python3 -m http.server 8000` in this folder and open
 http://localhost:8000. See the main README's **Web version** section for
-deployment and tests.
+deployment, and run the tests with `node --test web/tests/logic.test.mjs`.
 
 | File | Contents |
 |---|---|
@@ -18,4 +18,4 @@ deployment and tests.
 | `js/audio.js` | Synthesised sound effects |
 | `js/ui.js` | Canvas UI kit: panels, buttons, particles |
 | `js/game.js` | App loop and screens |
-| `tests/` | `node --test web/tests` |
+| `tests/` | `node --test web/tests/logic.test.mjs` |
